@@ -1,0 +1,154 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #141414, #1f1f1f);
+  display: flex;
+  justify-content: center;
+  padding: 30px;
+  color: white;
+}
+
+.container {
+  width: 800px;
+  background: #202020;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #333;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 48%;
+}
+
+.campo label {
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: #aaa;
+}
+
+.form input {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background: #2a2a2a;
+  color: white;
+}
+
+.form button {
+  flex: 1 1 100%;
+  padding: 10px;
+  background: #e50914;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: #f40612;
+}
+
+.filtros {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+}
+
+.filtros input[type="text"] {
+  padding: 6px;
+  border-radius: 6px;
+  border: none;
+  background: #2a2a2a;
+  color: white;
+}
+
+.grid-filmes {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.card-filme {
+  background: #181818;
+  padding: 15px;
+  border-radius: 10px;
+  transition: 0.2s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid #2c2c2c;
+}
+
+.card-filme:hover {
+  transform: scale(1.05);
+}
+
+.filme__titulo {
+  font-size: 16px;
+  margin-bottom: 5px;
+  word-wrap: break-word;
+}
+
+.estrelas {
+  color: #f5c518;
+  font-size: 16px;
+}
+
+.filme__acoes {
+  display: flex;
+  gap: 5px;
+}
+
+.btn-toggle {
+  flex: 1;
+  background: #333;
+  border: none;
+  color: white;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.btn-remover {
+  flex: 1;
+  background: #b71c1c;
+  border: none;
+  color: white;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.assistido {
+  opacity: 0.6;
+}
+
+.btn-limpar {
+  margin-top: 20px;
+  width: 100%;
+  padding: 10px;
+  background: #444;
+  border: none;
+  border-radius: 6px;
+  color: white;
+}

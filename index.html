@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lista de Filmes</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎬 Meus Filmes</h1>
+
+      <div class="form">
+        <div class="campo">
+          <label for="inputFilme">Nome do filme</label>
+          <input required type="text" id="inputFilme" placeholder="Ex: Interestelar" />
+        </div>
+
+        <div class="campo">
+          <label for="inputNota">Estrelas (1 a 5)</label>
+          <input required type="number" id="inputNota" min="1" max="5" />
+        </div>
+
+        <button id="btnAdicionar">Adicionar</button>
+      </div>
+
+      <p id="mensagem" class="mensagem"></p>
+
+      <div class="filtros">
+        <label>
+          <input type="checkbox" id="filtroAssistidos" />
+          Assistidos
+        </label>
+
+        <input type="text" id="busca" placeholder="Buscar filme..." />
+      </div>
+
+      <p class="contador">Total: <span id="contador">0</span></p>
+
+      <ul id="listaFilmes" class="grid-filmes"></ul>
+
+      <button id="btnLimpar" class="btn-limpar">Limpar lista</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
