@@ -27,10 +27,10 @@ function renderizarFilmes(){
         li.appendChild(filmeNota);
         li.appendChild(filmeAcoes);
 
-        const btnAssistido = document.createElement("div");
+        const btnAssistido = document.createElement("button");
         btnAssistido.classList.add("btn-toggle");
-        btnAssistido.innerText = "Assistido";
-        const btnRemover = document.createElement("div");
+        btnAssistido.innerText = filmeSelecionado.assistido  ? "Desfazer" : "Assistido";
+        const btnRemover = document.createElement("button");
         btnRemover.classList.add("btn-remover");
         btnRemover.innerText = "Remover"
 
@@ -39,6 +39,21 @@ function renderizarFilmes(){
 
         listaDeFilmes.appendChild(li);
         li.classList.add("card-filme");
+
+        btnRemover.addEventListener("click",function(){
+            filmesRenderizados.splice(i, 1)
+            renderizarFilmes()
+        });
+
+        btnAssistido.addEventListener("click", function(){
+            filmeSelecionado.assistido = !filmeSelecionado;
+            renderizarFilmes();
+        })
+
+
+            
+        
+
     }
 
 };
@@ -48,23 +63,36 @@ adicionar.addEventListener("click", function (){
     let nomeFilme = filme.value.trim();
     let notaFilme = nota.value.trim();
 
+    let aviso = document.querySelector("#mensagem");
+    aviso.innerHTML= "";
+
     if(notaFilme > 5){
         notaFilme = 5
     };
 
+    if(notaFilme === "" || nomeFilme === ""){
+        aviso.innerHTML = "A estrelas e nome do filme não podem ficar vazias!"
+        return
+    }
+
     let estrelas = "";
+
+    for (let i = 0; i < filmes.length; i++){
+        if(filmes[i].nome === nomeFilme){
+            aviso.innerHTML = "Esse Filme ja existe!";
+            return
+        }
+    }
     
     for(let i = 0; i < notaFilme; i ++){
         estrelas = estrelas + "*"
     };
 
-    
-
-
 
     let novoFilme = {
         nome : nomeFilme,
-        nota : estrelas
+        nota : estrelas,
+        assistido : false
     };
 
     filmes.push(novoFilme);
@@ -72,7 +100,4 @@ adicionar.addEventListener("click", function (){
 });
 
 
-function remFilme(){
-    
-}
 
